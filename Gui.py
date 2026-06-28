@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import scrolledtext
 from tkinter import font as tkfont
-from riscv_simulator import create_registers, create_memory, read_register, write_register, execute_instruction, read_memory
+from main import create_registers, create_memory, read_register, write_register, execute_instruction, read_memory
 COLOR_BG_DARK = '#1e1e2e'
 COLOR_BG_PANEL = '#282840'
 COLOR_BG_EDITOR = '#1a1a2e'
