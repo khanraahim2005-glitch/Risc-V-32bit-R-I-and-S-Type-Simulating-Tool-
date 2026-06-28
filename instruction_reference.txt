@@ -1,0 +1,94 @@
+
+RISC 5 INSTRUCTION SIMULATOR  Referencess
+
+R-TYPE INSTRUCTIONS:
+  Register-to-Register operations.
+  Format: op rd, rs1, rs2
+
+  add  rd, rs1, rs2
+    rd = rs1 + rs2
+
+  sub  rd, rs1, rs2
+    rd = rs1 - rs2
+
+  and  rd, rs1, rs2
+    rd = rs1 & rs2  (bitwise AND)
+
+  or   rd, rs1, rs2
+    rd = rs1 | rs2  (bitwise OR)
+
+
+I-TYPE INSTRUCTIONS:
+  Register-Immediate operations
+  Format: op rd, rs1, imm
+
+  addi rd, rs1, imm
+    rd = rs1 + imm
+
+  andi rd, rs1, imm
+    rd = rs1 & imm  (bitwise AND with immediate)
+
+  ori  rd, rs1, imm
+    rd = rs1 | imm  (bitwise OR with immediate)
+
+  lw   rd, offset(rs1)
+    rd = memory[rs1 + offset]
+    (Load a 32-bit word from memory)
+
+
+
+S-TYPE INSTRUCTIONS:
+  Store to memory operations.
+  Format: sw rs2, offset(rs1)
+
+  sw   rs2, offset(rs1)
+    memory[rs1 + offset] = rs2
+    (Store a 32-bit word to memory)
+
+
+
+NOTES
+  - x0 is always 0 (hardwired, writes are ignored).
+  - Lines starting with # are treated as comments.
+  - Use addi to load constants into registers:
+      addi x1, x0, 42    →  sets x1 = 42
+  - Registers are named x0 through x31.
+  - Immediate values must fit in 12 bits (range: -2048 to 2047).
+  - Memory addresses must be 4-byte aligned for lw/sw.
+
+================================================================================
+  REGISTER CALLING CONVENTION (for reference)
+================================================================================
+
+  x0        — zero     : hardwired zero (always 0)
+  x1        — ra       : return address
+  x2        — sp       : stack pointer
+  x3        — gp       : global pointer
+  x4        — tp       : thread pointer
+  x5-x7     — t0-t2    : temporaries
+  x8        — s0/fp    : saved register / frame pointer
+  x9        — s1       : saved register
+  x10-x11   — a0-a1    : function arguments / return values
+  x12-x17   — a2-a7    : function arguments
+  x18-x27   — s2-s11   : saved registers
+  x28-x31   — t3-t6    : temporaries
+
+================================================================================
+  EXAMPLE PROGRAMS
+================================================================================
+
+--- Example 1: Basic Arithmetic ---
+  addi x1, x0, 10      # x1 = 10
+  addi x2, x0, 25      # x2 = 25
+  add  x3, x1, x2      # x3 = 35
+  sub  x4, x2, x1      # x4 = 15
+  and  x5, x1, x2      # x5 = 10 & 25 = 8
+  or   x6, x1, x2      # x6 = 10 | 25 = 27
+
+--- Example 2: Store and Load ---
+  addi x10, x0, 100    # x10 = 100  (base address)
+  addi x1,  x0, 42     # x1  = 42   (value to store)
+  sw   x1, 0(x10)      # memory[100] = 42
+  lw   x2, 0(x10)      # x2 = memory[100] → x2 = 42
+
+================================================================================
